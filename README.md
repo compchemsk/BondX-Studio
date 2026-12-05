@@ -13,6 +13,8 @@
 ![Data stay local](https://img.shields.io/badge/data-stay_on_your_computer-2a78d6?style=for-the-badge)
 &nbsp;
 ![License MIT](https://img.shields.io/badge/license-MIT-c9a45c?style=for-the-badge)
+&nbsp;
+[![DOI](https://zenodo.org/badge/github/1466319788.svg)](https://doi.org/10.5281/zenodo.24853630)
 
 </div>
 
@@ -179,7 +181,11 @@ If BondX Studio helps your work, please cite:
 
 > Karmakar, S.; Mishra, S. BondX Studio: Screening Geometric Halogen Contacts with Force-Field-Consistent QM Models, NBO Analysis, and ALMO-EDA. *J. Chem. Inf. Model.* (submitted).
 
-and the software archived on Zenodo. GitHub shows both references under **Cite this repository**, from [`CITATION.cff`](CITATION.cff).
+and the software archived on Zenodo:
+
+> Karmakar, S.; Mishra, S. BondX Studio. Zenodo, 2026. https://doi.org/10.5281/zenodo.24853631
+
+GitHub shows both references under **Cite this repository**, from [`CITATION.cff`](CITATION.cff).
 
 ---
 
