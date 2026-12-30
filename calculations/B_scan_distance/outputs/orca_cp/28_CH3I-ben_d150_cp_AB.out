@@ -1,0 +1,1845 @@
+
+                                 *****************
+                                 * O   R   C   A *
+                                 *****************
+
+                                            #,                                       
+                                            ###                                      
+                                            ####                                     
+                                            #####                                    
+                                            ######                                   
+                                           ########,                                 
+                                     ,,################,,,,,                         
+                               ,,#################################,,                 
+                          ,,##########################################,,             
+                       ,#########################################, ''#####,          
+                    ,#############################################,,   '####,        
+                  ,##################################################,,,,####,       
+                ,###########''''           ''''###############################       
+              ,#####''   ,,,,##########,,,,          '''####'''          '####       
+            ,##' ,,,,###########################,,,                        '##       
+           ' ,,###''''                  '''############,,,                           
+         ,,##''                                '''############,,,,        ,,,,,,###''
+      ,#''                                            '''#######################'''  
+     '                                                          ''''####''''         
+             ,#######,   #######,   ,#######,      ##                                
+            ,#'     '#,  ##    ##  ,#'     '#,    #''#        ######   ,####,        
+            ##       ##  ##   ,#'  ##            #'  '#       #        #'  '#        
+            ##       ##  #######   ##           ,######,      #####,   #    #        
+            '#,     ,#'  ##    ##  '#,     ,#' ,#      #,         ##   #,  ,#        
+             '#######'   ##     ##  '#######'  #'      '#     #####' # '####'        
+
+
+
+                  #######################################################
+                  #                        -***-                        #
+                  #          Department of theory and spectroscopy      #
+                  #    Directorship and core code : Frank Neese         #
+                  #        Max Planck Institute fuer Kohlenforschung    #
+                  #                Kaiser Wilhelm Platz 1               #
+                  #                 D-45470 Muelheim/Ruhr               #
+                  #                      Germany                        #
+                  #                                                     #
+                  #                  All rights reserved                #
+                  #                        -***-                        #
+                  #######################################################
+
+
+                         Program Version 5.0.1 -  RELEASE  -
+
+
+ With contributions from (in alphabetic order):
+   Daniel Aravena         : Magnetic Suceptibility
+   Michael Atanasov       : Ab Initio Ligand Field Theory (pilot matlab implementation)
+   Alexander A. Auer      : GIAO ZORA, VPT2 properties, NMR spectrum
+   Ute Becker             : Parallelization
+   Giovanni Bistoni       : ED, misc. LED, open-shell LED, HFLD
+   Martin Brehm           : Molecular dynamics
+   Dmytro Bykov           : SCF Hessian
+   Vijay G. Chilkuri      : MRCI spin determinant printing, contributions to CSF-ICE
+   Dipayan Datta          : RHF DLPNO-CCSD density
+   Achintya Kumar Dutta   : EOM-CC, STEOM-CC
+   Dmitry Ganyushin       : Spin-Orbit,Spin-Spin,Magnetic field MRCI
+   Miquel Garcia          : C-PCM and meta-GGA Hessian, CC/C-PCM, Gaussian charge scheme
+   Yang Guo               : DLPNO-NEVPT2, F12-NEVPT2, CIM, IAO-localization
+   Andreas Hansen         : Spin unrestricted coupled pair/coupled cluster methods
+   Benjamin Helmich-Paris : MC-RPA, TRAH-SCF, COSX integrals
+   Lee Huntington         : MR-EOM, pCC
+   Robert Izsak           : Overlap fitted RIJCOSX, COSX-SCS-MP3, EOM
+   Marcus Kettner         : VPT2
+   Christian Kollmar      : KDIIS, OOCD, Brueckner-CCSD(T), CCSD density, CASPT2, CASPT2-K
+   Simone Kossmann        : Meta GGA functionals, TD-DFT gradient, OOMP2, MP2 Hessian
+   Martin Krupicka        : Initial AUTO-CI
+   Lucas Lang             : DCDCAS
+   Marvin Lechner         : AUTO-CI (C++ implementation), FIC-MRCC
+   Dagmar Lenk            : GEPOL surface, SMD
+   Dimitrios Liakos       : Extrapolation schemes; Compound Job, initial MDCI parallelization
+   Dimitrios Manganas     : Further ROCIS development; embedding schemes
+   Dimitrios Pantazis     : SARC Basis sets
+   Anastasios Papadopoulos: AUTO-CI, single reference methods and gradients
+   Taras Petrenko         : DFT Hessian,TD-DFT gradient, ASA, ECA, R-Raman, ABS, FL, XAS/XES, NRVS
+   Peter Pinski           : DLPNO-MP2, DLPNO-MP2 Gradient
+   Christoph Reimann      : Effective Core Potentials
+   Marius Retegan         : Local ZFS, SOC
+   Christoph Riplinger    : Optimizer, TS searches, QM/MM, DLPNO-CCSD(T), (RO)-DLPNO pert. Triples
+   Tobias Risthaus        : Range-separated hybrids, TD-DFT gradient, RPA, STAB
+   Michael Roemelt        : Original ROCIS implementation
+   Masaaki Saitow         : Open-shell DLPNO-CCSD energy and density
+   Barbara Sandhoefer     : DKH picture change effects
+   Avijit Sen             : IP-ROCIS
+   Kantharuban Sivalingam : CASSCF convergence, NEVPT2, FIC-MRCI
+   Bernardo de Souza      : ESD, SOC TD-DFT
+   Georgi Stoychev        : AutoAux, RI-MP2 NMR, DLPNO-MP2 response
+   Willem Van den Heuvel  : Paramagnetic NMR
+   Boris Wezisla          : Elementary symmetry handling
+   Frank Wennmohs         : Technical directorship
+
+
+ We gratefully acknowledge several colleagues who have allowed us to
+ interface, adapt or use parts of their codes:
+   Stefan Grimme, W. Hujo, H. Kruse, P. Pracht,  : VdW corrections, initial TS optimization,
+                  C. Bannwarth, S. Ehlert          DFT functionals, gCP, sTDA/sTD-DF
+   Ed Valeev, F. Pavosevic, A. Kumar             : LibInt (2-el integral package), F12 methods
+   Garnet Chan, S. Sharma, J. Yang, R. Olivares  : DMRG
+   Ulf Ekstrom                                   : XCFun DFT Library
+   Mihaly Kallay                                 : mrcc  (arbitrary order and MRCC methods)
+   Jiri Pittner, Ondrej Demel                    : Mk-CCSD
+   Frank Weinhold                                : gennbo (NPA and NBO analysis)
+   Christopher J. Cramer and Donald G. Truhlar   : smd solvation model
+   Lars Goerigk                                  : TD-DFT with DH, B97 family of functionals
+   V. Asgeirsson, H. Jonsson                     : NEB implementation
+   FAccTs GmbH                                   : IRC, NEB, NEB-TS, DLPNO-Multilevel, CI-OPT
+                                                   MM, QMMM, 2- and 3-layer-ONIOM, Crystal-QMMM,
+                                                   LR-CPCM, SF, NACMEs, symmetry and pop. for TD-DFT,
+                                                   nearIR, NL-DFT gradient (VV10), updates on ESD,
+                                                   ML-optimized integration grids
+   S Lehtola, MJT Oliveira, MAL Marques          : LibXC Library
+   Liviu Ungur et al                             : ANISO software
+
+
+ Your calculation uses the libint2 library for the computation of 2-el integrals
+ For citations please refer to: http://libint.valeyev.net
+
+ Your ORCA version has been built with support for libXC version: 5.1.0
+ For citations please refer to: https://tddft.org/programs/libxc/
+
+ This ORCA versions uses:
+   CBLAS   interface :  Fast vector & matrix operations
+   LAPACKE interface :  Fast linear algebra routines
+   SCALAPACK package :  Parallel linear algebra routines
+   Shared memory     :  Shared parallel matrices
+   BLAS/LAPACK       :  OpenBLAS 0.3.15  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX SINGLE_THREADED
+        Core in use  :  SkylakeX
+   Copyright (c) 2011-2014, The OpenBLAS Project
+
+
+Your calculation utilizes the DFT-NL dispersion correction.
+Cite in your paper:
+Vydrov, O. A.; Van Voorhis, T. J. Chem. Phys. 2010, 133, 244103
+Hujo, W.; Grimme, S. J. Chem. Theory Comput. 2011, 7, 3866 
+   
+
+================================================================================
+
+cite the ECPs for I  [Def2-ECP] as follows:
+Ce-Yb(ecp-28): M. Dolg, H. Stoll, H.Preuss, J. Chem. Phys., 1989, 90, 1730-1734.
+Y-Cd(ecp-28), Hf-Hg(ecp-46): D. Andrae,U. Haeussermann, M. Dolg, H. Stoll, H. Preuss, Theor. Chim. Acta, 1990, 77, 123-141.
+In-Sb(ecp-28), Tl-Bi(ecp-46): B. Metz, H. Stoll, M. Dolg, J. Chem. Phys., 2000, 113, 2563-2569.
+Te-Xe(ecp-28), Po-Rn(ecp-46): K. A. Peterson, D. Figgen, E. Goll, H. Stoll, M. Dolg, J. Chem. Phys., 2003, 119, 11113-11123.
+Rb(ecp-28), Cs(ecp-46): T. Leininger, A. Nicklass, W. Kuechle, H. Stoll, M. Dolg, A. Bergner, Chem. Phys. Lett., 1996, 255, 274-280.
+Sr(ecp-28), Ba(ecp-46): M. Kaupp, P. V. Schleyer, H. Stoll and H. Preuss, J. Chem. Phys., 1991, 94, 1360-1366.
+La(ecp-46): M. Dolg, H. Stoll, A. Savin, H. Preuss, Theor. Chim. Acta, 1989, 75, 173-194.
+Lu(ecp-28): X. Cao, M. Dolg, J. Chem. Phys., 2001, 115, 7348-7355.
+
+ECP parameters for I  [Def2-ECP] have been obtained from:
+TURBOMOLE (7.0.2)
+
+----- Orbital basis set information -----
+Your calculation utilizes the basis: def2-TZVPD
+   F. Weigend and R. Ahlrichs, Phys. Chem. Chem. Phys. 7, 3297 (2005).
+   D. Rappoport and F. Furche, J. Chem. Phys. 133 134105 (2010).
+
+----- AuxJ basis set information -----
+Your calculation utilizes the auxiliary basis: def2/J
+   F. Weigend, Phys. Chem. Chem. Phys. 8, 1057 (2006).
+
+================================================================================
+                                        WARNINGS
+                       Please study these warnings very carefully!
+================================================================================
+
+
+INFO   : the flag for use of the SHARK integral package has been found!
+
+================================================================================
+                                       INPUT FILE
+================================================================================
+NAME = 28_CH3I-ben_d150_cp_AB.inp
+|  1> # BondX BX-98a4ae3c26 - counterpoise job AB (E_int = E_AB - E_A(AB basis) - E_B(AB basis))
+|  2> ! wB97X-V def2-TZVPD RIJCOSX def2/J TightSCF
+|  3> %pal nprocs 40 end
+|  4> %maxcore 937
+|  5> 
+|  6> * xyz 0 1
+|  7> I                 -0.205324    -3.368518     1.883769
+|  8> C                  0.069197    -5.471929     1.872749
+|  9> H                  0.073601    -5.805636     0.839826
+| 10> H                  1.018049    -5.689861     2.352917
+| 11> H                 -0.752874    -5.922025     2.420413
+| 12> C                 -1.053810     1.968615     2.143967
+| 13> C                  0.146089     2.101859     1.446245
+| 14> C                 -1.047050     1.911816     3.537081
+| 15> H                 -1.991533     1.906307     1.603062
+| 16> H                  0.141277     2.142422     0.362757
+| 17> C                  1.351590     2.178988     2.141658
+| 18> C                  0.158617     1.989243     4.231707
+| 19> H                 -1.979692     1.804139     4.079399
+| 20> C                  1.357675     2.123006     3.534088
+| 21> H                  2.284702     2.279018     1.598762
+| 22> H                  0.163887     1.941743     5.314833
+| 23> H                  2.295799     2.179833     4.074627
+| 24> *
+| 25> 
+| 26>                          ****END OF INPUT****
+================================================================================
+
+                       ****************************
+                       * Single Point Calculation *
+                       ****************************
+
+---------------------------------
+CARTESIAN COORDINATES (ANGSTROEM)
+---------------------------------
+  I     -0.205324   -3.368518    1.883769
+  C      0.069197   -5.471929    1.872749
+  H      0.073601   -5.805636    0.839826
+  H      1.018049   -5.689861    2.352917
+  H     -0.752874   -5.922025    2.420413
+  C     -1.053810    1.968615    2.143967
+  C      0.146089    2.101859    1.446245
+  C     -1.047050    1.911816    3.537081
+  H     -1.991533    1.906307    1.603062
+  H      0.141277    2.142422    0.362757
+  C      1.351590    2.178988    2.141658
+  C      0.158617    1.989243    4.231707
+  H     -1.979692    1.804139    4.079399
+  C      1.357675    2.123006    3.534088
+  H      2.284702    2.279018    1.598762
+  H      0.163887    1.941743    5.314833
+  H      2.295799    2.179833    4.074627
+
+----------------------------
+CARTESIAN COORDINATES (A.U.)
+----------------------------
+  NO LB      ZA    FRAG     MASS         X           Y           Z
+   0 I    25.0000*   0   126.900   -0.388006   -6.365576    3.559808
+   1 C     6.0000    0    12.011    0.130763  -10.340447    3.538983
+   2 H     1.0000    0     1.008    0.139086  -10.971062    1.587041
+   3 H     1.0000    0     1.008    1.923834  -10.752279    4.446369
+   4 H     1.0000    0     1.008   -1.422726  -11.191005    4.573918
+   5 C     6.0000    0    12.011   -1.991412    3.720143    4.051510
+   6 C     6.0000    0    12.011    0.276068    3.971938    2.733007
+   7 C     6.0000    0    12.011   -1.978638    3.612809    6.684114
+   8 H     1.0000    0     1.008   -3.763452    3.602398    3.029348
+   9 H     1.0000    0     1.008    0.266975    4.048591    0.685511
+  10 C     6.0000    0    12.011    2.554135    4.117691    4.047147
+  11 C     6.0000    0    12.011    0.299743    3.759124    7.996767
+  12 H     1.0000    0     1.008   -3.741076    3.409329    7.708947
+  13 C     6.0000    0    12.011    2.565634    4.011900    6.678458
+  14 H     1.0000    0     1.008    4.317461    4.306720    3.021222
+  15 H     1.0000    0     1.008    0.309702    3.669362   10.043579
+  16 H     1.0000    0     1.008    4.338431    4.119287    7.699929
+* core charge reduced due to ECP
+
+--------------------------------
+INTERNAL COORDINATES (ANGSTROEM)
+--------------------------------
+ I      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     2.121278165343     0.00000000     0.00000000
+ H      2   1   0     1.085499737906   108.07740100     0.00000000
+ H      2   1   3     1.085530185095   108.05264480   119.99157997
+ H      2   1   3     1.085505870621   108.09067336   239.98369303
+ C      1   2   3     5.410417742752   177.06818255   144.86156307
+ C      6   1   2     1.394391466921    86.28740316   152.95145485
+ C      6   1   2     1.394287789876    90.40715110    32.93298570
+ H      6   1   2     1.084336170483    93.14979943   272.83847812
+ H      7   6   1     1.084257699284   119.98531684    91.45212504
+ C      7   6   1     1.393836713611   119.99232287   271.63672151
+ C      8   6   1     1.393604368210   119.99669600    85.99736455
+ H      8   6   1     1.084215960783   119.97670007   266.19799716
+ C     11   7   6     1.393568195837   120.00437022     0.00000000
+ H     11   7   6     1.084177140628   119.97648288   179.78133358
+ H     12   8   6     1.084179853519   119.98181552   180.20287560
+ H     14  11   7     1.084199408700   119.98848480   179.80439728
+
+---------------------------
+INTERNAL COORDINATES (A.U.)
+---------------------------
+ I      0   0   0     0.000000000000     0.00000000     0.00000000
+ C      1   0   0     4.008634786366     0.00000000     0.00000000
+ H      2   1   0     2.051297223086   108.07740100     0.00000000
+ H      2   1   3     2.051354759934   108.05264480   119.99157997
+ H      2   1   3     2.051308812238   108.09067336   239.98369303
+ C      1   2   3    10.224207803910   177.06818255   144.86156307
+ C      6   1   2     2.635017995957    86.28740316   152.95145485
+ C      6   1   2     2.634822074736    90.40715110    32.93298570
+ H      6   1   2     2.049098399318    93.14979943   272.83847812
+ H      7   6   1     2.048950110243   119.98531684    91.45212504
+ C      7   6   1     2.633969664130   119.99232287   271.63672151
+ C      8   6   1     2.633530594953   119.99669600    85.99736455
+ H      8   6   1     2.048871235907   119.97670007   266.19799716
+ C     11   7   6     2.633462239075   120.00437022     0.00000000
+ H     11   7   6     2.048797876444   119.97648288   179.78133358
+ H     12   8   6     2.048803003065   119.98181552   180.20287560
+ H     14  11   7     2.048839957003   119.98848480   179.80439728
+
+---------------------
+BASIS SET INFORMATION
+---------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type I   : 12s11p9d2f contracted to 7s6p4d2f pattern {5211111/341111/6111/11}
+ Group   2 Type C   : 12s6p3d1f contracted to 6s3p3d1f pattern {621111/411/111/1}
+ Group   3 Type H   : 5s2p contracted to 3s2p pattern {311/11}
+
+Atom   0I    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2H    basis set group =>   3
+Atom   3H    basis set group =>   3
+Atom   4H    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6C    basis set group =>   2
+Atom   7C    basis set group =>   2
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10C    basis set group =>   2
+Atom  11C    basis set group =>   2
+Atom  12H    basis set group =>   3
+Atom  13C    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15H    basis set group =>   3
+Atom  16H    basis set group =>   3
+---------------------------------
+AUXILIARY/J BASIS SET INFORMATION
+---------------------------------
+There are 3 groups of distinct atoms
+
+ Group   1 Type I   : 11s5p5d3f1g contracted to 8s4p3d2f1g pattern {41111111/2111/311/21/1}
+ Group   2 Type C   : 12s5p4d2f1g contracted to 6s4p3d1f1g pattern {711111/2111/211/2/1}
+ Group   3 Type H   : 5s2p1d contracted to 3s1p1d pattern {311/2/1}
+
+Atom   0I    basis set group =>   1
+Atom   1C    basis set group =>   2
+Atom   2H    basis set group =>   3
+Atom   3H    basis set group =>   3
+Atom   4H    basis set group =>   3
+Atom   5C    basis set group =>   2
+Atom   6C    basis set group =>   2
+Atom   7C    basis set group =>   2
+Atom   8H    basis set group =>   3
+Atom   9H    basis set group =>   3
+Atom  10C    basis set group =>   2
+Atom  11C    basis set group =>   2
+Atom  12H    basis set group =>   3
+Atom  13C    basis set group =>   2
+Atom  14H    basis set group =>   3
+Atom  15H    basis set group =>   3
+Atom  16H    basis set group =>   3
+-------------------------
+ECP PARAMETER INFORMATION
+-------------------------
+
+ Group 1, Type I  ECP Def2-ECP (replacing 28 core electrons, lmax=3)
+
+Atom   0I    ECP group =>   1
+
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   cn275
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[cn275:84431] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84391] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84432] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84439] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84436] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84404] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84400] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84408] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84382] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84409] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84430] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84407] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84399] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84390] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84405] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84396] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84435] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84383] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84410] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84393] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84438] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84440] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84387] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84389] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84402] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84395] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84434] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84394] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84386] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84437] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84381] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84397] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84403] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84385] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84392] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84388] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84398] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84384] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84401] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84406] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+
+
+           ************************************************************
+           *        Program running with 40 parallel MPI-processes    *
+           *              working on a common directory               *
+           ************************************************************
+------------------------------------------------------------------------------
+                           ORCA GTO INTEGRAL CALCULATION
+                           -- RI-GTO INTEGRALS CHOSEN --
+------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+                   ___                                                        
+                  /   \      - P O W E R E D   B Y -                         
+                 /     \                                                     
+                 |  |  |   _    _      __       _____    __    __             
+                 |  |  |  | |  | |    /  \     |  _  \  |  |  /  |          
+                  \  \/   | |  | |   /    \    | | | |  |  | /  /          
+                 / \  \   | |__| |  /  /\  \   | |_| |  |  |/  /          
+                |  |  |   |  __  | /  /__\  \  |    /   |      \           
+                |  |  |   | |  | | |   __   |  |    \   |  |\   \          
+                \     /   | |  | | |  |  |  |  | |\  \  |  | \   \       
+                 \___/    |_|  |_| |__|  |__|  |_| \__\ |__|  \__/        
+                                                                              
+                      - O R C A' S   B I G   F R I E N D -                    
+                                      &                                       
+                       - I N T E G R A L  F E E D E R -                       
+                                                                              
+ v1 FN, 2020, v2 2021                                                         
+------------------------------------------------------------------------------
+
+
+Reading SHARK input file 28_CH3I-ben_d150_cp_AB.SHARKINP.tmp ... ok
+----------------------
+SHARK INTEGRAL PACKAGE
+----------------------
+
+Number of atoms                             ...     17
+Number of basis functions                   ...    399
+Number of shells                            ...    155
+Maximum angular momentum                    ...      3
+Integral batch strategy                     ... SHARK/LIBINT Hybrid
+RI-J (if used) integral strategy            ... SPLIT-RIJ (Revised 2003 algorithm where possible)
+Printlevel                                  ...      1
+Contraction scheme used                     ... SEGMENTED contraction
+Coulomb Range Separation                    ... NOT USED
+Exchange Range Separation                   ... Long Range
+   Mu parameter                             ...  0.300000
+   Scaling (regular/separated)              ...  0.167000  0.833000
+Finite Nucleus Model                        ... NOT USED
+Auxiliary Coulomb fitting basis             ... AVAILABLE
+   # of basis functions in Aux-J            ...    500
+   # of shells in Aux-J                     ...    168
+   Maximum angular momentum in Aux-J        ...      4
+Auxiliary J/K fitting basis                 ... NOT available
+Auxiliary Correlation fitting basis         ... NOT available
+Auxiliary 'external' fitting basis          ... NOT available
+Integral threshold                          ...     2.500000e-11
+Primitive cut-off                           ...     2.500000e-12
+Primitive pair pre-selection threshold      ...     2.500000e-12
+
+Calculating pre-screening integrals         ... done (  0.1 sec) Dimension = 155
+Organizing shell pair data                  ... done (  0.2 sec)
+Shell pair information
+Total number of shell pairs                 ...     12090
+Shell pairs after pre-screening             ...     10020
+Total number of primitive shell pairs       ...     31842
+Primitive shell pairs kept                  ...     20492
+          la=0 lb=0:   2311 shell pairs
+          la=1 lb=0:   2870 shell pairs
+          la=1 lb=1:    903 shell pairs
+          la=2 lb=0:   1613 shell pairs
+          la=2 lb=1:    986 shell pairs
+          la=2 lb=2:    291 shell pairs
+          la=3 lb=0:    515 shell pairs
+          la=3 lb=1:    321 shell pairs
+          la=3 lb=2:    178 shell pairs
+          la=3 lb=3:     32 shell pairs
+
+Calculating one electron integrals          ... done (  0.0 sec)
+Calculating ECP integrals                   ... done (  0.4 sec)
+Calculating RI/J V-Matrix + Cholesky decomp.... done (  0.3 sec)
+Calculating Nuclear repulsion               ... done (  0.0 sec) ENN=    388.161023027790 Eh
+
+SHARK setup successfully completed in   1.2 seconds
+
+Maximum memory used throughout the entire GTOINT-calculation: 23.1 MB
+[cn275:84371] 39 more processes have sent help message help-mpi-btl-openib.txt / error in device init
+[cn275:84371] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   cn275
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[cn275:84579] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84606] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84570] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84627] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84574] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84624] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84573] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84583] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84575] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84601] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84611] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84580] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84572] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84636] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84578] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84582] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84602] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84632] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84577] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84584] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84630] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84622] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84605] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84610] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84618] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84619] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84581] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84617] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84608] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84604] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84607] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84594] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84593] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84620] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84571] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84609] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84576] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84603] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84569] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84614] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+
+
+           ************************************************************
+           *        Program running with 40 parallel MPI-processes    *
+           *              working on a common directory               *
+           ************************************************************
+-------------------------------------------------------------------------------
+                                 ORCA SCF
+-------------------------------------------------------------------------------
+
+------------
+SCF SETTINGS
+------------
+Hamiltonian:
+ Density Functional     Method          .... DFT(GTOs)
+ Exchange Functional    Exchange        .... WB97X-V
+ Correlation Functional Correlation     .... WB97X-V
+ Gradients option       PostSCFGGA      .... off
+ Hybrid DFT is turned on
+   Fraction HF Exchange ScalHFX         ....  0.167000
+   Scaling of DF-GGA-X  ScalDFX         ....  0.000000
+   Scaling of DF-GGA-C  ScalDFC         ....  1.000000
+   Scaling of DF-LDA-C  ScalLDAC        ....  1.000000
+   Perturbative correction              ....  0.000000
+   Density functional embedding theory  .... OFF
+ Long-range corrected/Screened/Range-Separated Hybrid DFT is turned on
+   Amount of maximum screened exact exchange              ....  0.833000
+   Range separation parameter mu (erf(mu*r12)/r12)        ....  0.300000
+   NL short-range parameter             ....  6.000000
+   NL long-range parameter              ....  0.010000
+ RI-approximation to the Coulomb term is turned on
+   Number of AuxJ basis functions       .... 500
+   RIJ-COSX (HFX calculated with COS-X)).... on
+
+
+General Settings:
+ Integral files         IntName         .... 28_CH3I-ben_d150_cp_AB
+ Hartree-Fock type      HFTyp           .... RHF
+ Total Charge           Charge          ....    0
+ Multiplicity           Mult            ....    1
+ Number of Electrons    NEL             ....   76
+ Basis Dimension        Dim             ....  399
+ Nuclear Repulsion      ENuc            ....    388.1610230278 Eh
+
+Convergence Acceleration:
+ DIIS                   CNVDIIS         .... on
+   Start iteration      DIISMaxIt       ....    12
+   Startup error        DIISStart       ....  0.200000
+   # of expansion vecs  DIISMaxEq       ....     5
+   Bias factor          DIISBfac        ....   1.050
+   Max. coefficient     DIISMaxC        ....  10.000
+ Trust-Rad. Augm. Hess. CNVTRAH         .... auto
+   Auto Start mean grad. ratio tolernc. ....  1.125000
+   Auto Start start iteration           ....    20
+   Auto Start num. interpolation iter.  ....    10
+   Max. Number of Micro iterations      ....    16
+   Max. Number of Macro iterations      .... Maxiter - #DIIS iter
+   Number of Davidson start vectors     ....     2
+   Converg. threshold I  (grad. norm)   ....   1.000e-05
+   Converg. threshold II (energy diff.) ....   1.000e-08
+   Grad. Scal. Fac. for Micro threshold ....   0.100
+   Minimum threshold for Micro iter.    ....   0.010
+   NR start threshold (gradient norm)   ....   0.001
+   Initial trust radius                 ....   0.400
+   Minimum AH scaling param. (alpha)    ....   1.000
+   Maximum AH scaling param. (alpha)    .... 1000.000
+   Orbital update algorithm             .... Taylor
+   White noise on init. David. guess    .... on
+   Maximum white noise                  ....   0.010
+   Quad. conv. algorithm                .... NR
+ SOSCF                  CNVSOSCF        .... on
+   Start iteration      SOSCFMaxIt      ....   150
+   Startup grad/error   SOSCFStart      ....  0.003300
+ Level Shifting         CNVShift        .... on
+   Level shift para.    LevelShift      ....    0.2500
+   Turn off err/grad.   ShiftErr        ....    0.0010
+ Zerner damping         CNVZerner       .... off
+ Static damping         CNVDamp         .... on
+   Fraction old density DampFac         ....    0.7000
+   Max. Damping (<1)    DampMax         ....    0.9800
+   Min. Damping (>=0)   DampMin         ....    0.0000
+   Turn off err/grad.   DampErr         ....    0.1000
+ Fernandez-Rico         CNVRico         .... off
+
+SCF Procedure:
+ Maximum # iterations   MaxIter         ....   125
+ SCF integral mode      SCFMode         .... Direct
+   Integral package                     .... SHARK and LIBINT hybrid scheme
+ Reset frequency        DirectResetFreq ....    20
+ Integral Threshold     Thresh          ....  2.500e-11 Eh
+ Primitive CutOff       TCut            ....  2.500e-12 Eh
+
+Convergence Tolerance:
+ Convergence Check Mode ConvCheckMode   .... Total+1el-Energy
+ Convergence forced     ConvForced      .... 0
+ Energy Change          TolE            ....  1.000e-08 Eh
+ 1-El. energy change                    ....  1.000e-05 Eh
+ Orbital Gradient       TolG            ....  1.000e-05
+ Orbital Rotation angle TolX            ....  1.000e-05
+ DIIS Error             TolErr          ....  5.000e-07
+
+
+Diagonalization of the overlap matrix:
+Smallest eigenvalue                        ... 6.329e-07
+Time for diagonalization                   ...    0.024 sec
+Threshold for overlap eigenvalues          ... 1.000e-08
+Number of eigenvalues below threshold      ... 0
+Time for construction of square roots      ...    0.143 sec
+Total time needed                          ...    0.227 sec
+
+Time for model grid setup =    0.262 sec
+
+------------------------------
+INITIAL GUESS: MODEL POTENTIAL
+------------------------------
+Loading Hartree-Fock densities                     ... done
+  calling /home/apps/orca/orca_5_0_1_linux_x86-64_shared_openmpi411//orca 28_CH3I-ben_d150_cp_AB_atom53.inp > 28_CH3I-ben_d150_cp_AB_atom53.out in order to generate an atomic fitting density for atom 0 (I  with ECP) on-the-fly... 
+    atom 0 (I ), assumed electronic state with S=2: 1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p5           ... done
+Calculating cut-offs                               ... done
+Initializing the effective Hamiltonian             ... done
+Setting up the integral package (SHARK)            ... done
+Starting the Coulomb interaction                   ... done (   0.4 sec)
+Reading the grid                                   ... done
+Mapping shells                                     ... done
+Starting the XC term evaluation                    ... done (   0.0 sec)
+  promolecular density results
+     # of electrons  =    103.995599010
+     EX              =   -161.905484197
+     EC              =     -5.765939340
+     EX+EC           =   -167.671423537
+Transforming the Hamiltonian                       ... done (   0.1 sec)
+Diagonalizing the Hamiltonian                      ... done (   0.0 sec)
+Back transforming the eigenvectors                 ... done (   0.0 sec)
+Now organizing SCF variables                       ... done
+                      ------------------
+                      INITIAL GUESS DONE (   1.7 sec)
+                      ------------------
+-------------------
+DFT GRID GENERATION
+-------------------
+
+General Integration Accuracy     IntAcc      ... 4.388
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 4 (Lebedev-302)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... Becke
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Angular grids for H and He will be reduced by one unit
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+
+Total number of grid points                  ...    87848
+Total number of batches                      ...     1381
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     5168
+Time for grid setup =    0.584 sec
+
+--------------------
+COSX GRID GENERATION
+--------------------
+
+GRIDX 1
+-------
+General Integration Accuracy     IntAcc      ... 3.816
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 1 (Lebedev-50)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... Becke
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Angular grids for H and He will be reduced by one unit
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+
+Total number of grid points                  ...    10876
+Total number of batches                      ...      175
+Average number of points per batch           ...       62
+Average number of grid points per atom       ...      640
+UseSFitting                                  ... on
+
+GRIDX 2
+-------
+General Integration Accuracy     IntAcc      ... 4.020
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... Becke
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Angular grids for H and He will be reduced by one unit
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+
+Total number of grid points                  ...    26500
+Total number of batches                      ...      422
+Average number of points per batch           ...       62
+Average number of grid points per atom       ...     1559
+UseSFitting                                  ... on
+
+GRIDX 3
+-------
+General Integration Accuracy     IntAcc      ... 4.338
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 3 (Lebedev-194)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... Becke
+Basis function cutoff            BFCut       ... 1.0000e-11
+Integration weight cutoff        WCut        ... 1.0000e-14
+Angular grids for H and He will be reduced by one unit
+Partially contracted basis set               ... on
+Rotationally invariant grid construction     ... off
+
+Total number of grid points                  ...    58176
+Total number of batches                      ...      916
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     3422
+[cn275:84559] 39 more processes have sent help message help-mpi-btl-openib.txt / error in device init
+[cn275:84559] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+UseSFitting                                  ... on
+
+Time for X-Grid setup             =    1.262 sec
+
+--------------
+SCF ITERATIONS
+--------------
+ITER       Energy         Delta-E        Max-DP      RMS-DP      [F,P]     Damp
+               ***  Starting incremental Fock matrix formation  ***
+  0   -301.6933826254   0.000000000000 5.51683627  0.06188595  6.9774869 0.7000
+  1   -474.8728533660-173.17947074056122.44807172  0.15437484  2.6524594 0.7000
+  2   -504.7232247246 -29.850371358657 7.69181635  0.05347571  0.8693112 0.7000
+  3   -522.0778771896 -17.354652464994 6.14293051  0.04302549  0.6713519 0.7000
+  4   -535.3647083932 -13.286831203544 4.31297867  0.03039620  0.4717495 0.7000
+  5   -545.5153424738 -10.150634080653 3.02416719  0.02136257  0.3414911 0.7000
+  6   -552.7386062007  -7.223263726898 2.13645665  0.01509658  0.2431678 0.7000
+                               ***Turning on DIIS***
+  7   -557.8734981538  -5.134891953038 1.50993440  0.01067178  0.1716967 0.7000
+  8   -561.5126047798  -3.639106626073 1.07008047  0.00757766  0.1324719 0.7000
+  9   -564.0833207686  -2.570715988789 2.50557542  0.01776243  0.0921402 0.0000
+ 10   -570.1601266255  -6.076805856830 0.01071805  0.00024628  0.0061665 0.0000
+                      *** Initiating the SOSCF procedure ***
+                           *** Shutting down DIIS ***
+                      *** Re-Reading the Fockian *** 
+                      *** Removing any level shift *** 
+ITER      Energy       Delta-E        Grad      Rot      Max-DP    RMS-DP
+ 11   -570.16057265  -0.0004460295  0.001489  0.001489  0.007811  0.000137
+               *** Restarting incremental Fock matrix formation ***
+ 12   -570.16058804  -0.0000153828  0.000696  0.001814  0.096488  0.002489
+ 13   -570.16061946  -0.0000314240  0.000329  0.000835  0.021340  0.000454
+ 14   -570.16062297  -0.0000035058  0.000077  0.000092  0.012985  0.000298
+ 15   -570.16062342  -0.0000004521  0.000019  0.000029  0.002081  0.000045
+ 16   -570.16062344  -0.0000000170  0.000014  0.000016  0.000502  0.000012
+                  ***Gradient check signals convergence***
+              ***Rediagonalizing the Fockian in SOSCF/NRSCF***
+
+               *****************************************************
+               *                     SUCCESS                       *
+               *           SCF CONVERGED AFTER  17 CYCLES          *
+               *****************************************************
+
+Old exchange energy                            =    -20.041267926 Eh
+New exchange energy                            =    -20.041248720 Eh
+Exchange energy change after final integration =      0.000019207 Eh
+Total energy after final integration           =   -570.160604235 Eh
+Final COS-X integration done in                =     2.209 sec
+
+------------------
+NL GRID GENERATION
+------------------
+
+General Integration Accuracy     IntAcc      ... 4.004
+Radial Grid Type                 RadialGrid  ... OptM3 with GC (2021)
+Angular Grid (max. ang.)         AngularGrid ... 2 (Lebedev-110)
+Angular grid pruning method      GridPruning ... 4 (adaptive)
+Weight generation scheme         WeightScheme... Becke
+Basis function cutoff            BFCut       ... 1.0000e-10
+Integration weight cutoff        WCut        ... 1.0000e-14
+Angular grids for H and He will be reduced by one unit
+Partially contracted basis set               ... off
+Rotationally invariant grid construction     ... off
+
+Total number of grid points                  ...    31411
+Total number of batches                      ...      496
+Average number of points per batch           ...       63
+Average number of grid points per atom       ...     1848
+Final grid set up in    0.3 sec
+
+-------------------------------------------------------------------------------
+                    post-SCF DFT-NL dispersion correction                      
+-------------------------------------------------------------------------------
+
+SCF Energy:   -570.160604235 
+NL    Energy:  0.291480720 
+SC+NL Energy: -569.869123515 
+NL done in:    0.4 sec
+-------------------------------------------------------------------------------
+
+----------------
+TOTAL SCF ENERGY
+----------------
+
+Total Energy       :         -569.86912351 Eh          -15506.92721 eV
+
+Components:
+Nuclear Repulsion  :          388.16102303 Eh           10562.39842 eV
+Electronic Energy  :         -958.03014654 Eh          -26069.32563 eV
+One Electron Energy:        -1653.99541116 Eh          -45007.50327 eV
+Two Electron Energy:          695.96526461 Eh           18938.17765 eV
+Max COSX asymmetry :            0.00000072 Eh               0.00002 eV
+
+Virial components:
+Potential Energy   :         -954.42070109 Eh          -25971.10762 eV
+Kinetic Energy     :          384.55157758 Eh           10464.18041 eV
+Virial Ratio       :            2.48190557
+
+
+DFT components:
+N(Alpha)           :       37.999982691030 electrons
+N(Beta)            :       37.999982691030 electrons
+N(Total)           :       75.999965382060 electrons
+E(X)               :      -40.440525455267 Eh       
+E(C)               :       -3.308069222139 Eh       
+NL Energy, E(C,NL) :        0.291480720052 Eh       
+E(XC)              :      -43.457113957354 Eh       
+DFET-embed. en.    :        0.000000000000 Eh       
+
+---------------
+SCF CONVERGENCE
+---------------
+
+  Last Energy change         ...   -4.8238e-09  Tolerance :   1.0000e-08
+  Last MAX-Density change    ...    2.6645e-15  Tolerance :   1.0000e-07
+  Last RMS-Density change    ...    2.5417e-17  Tolerance :   5.0000e-09
+  Last Orbital Gradient      ...    2.3851e-06  Tolerance :   1.0000e-05
+  Last Orbital Rotation      ...    7.1267e-06  Tolerance :   1.0000e-05
+
+             **** THE GBW FILE WAS UPDATED (28_CH3I-ben_d150_cp_AB.gbw) ****
+             **** DENSITY 28_CH3I-ben_d150_cp_AB.scfp WAS UPDATED ****
+             **** ENERGY FILE WAS UPDATED (28_CH3I-ben_d150_cp_AB.en.tmp) ****
+             **** THE GBW FILE WAS UPDATED (28_CH3I-ben_d150_cp_AB.gbw) ****
+             **** DENSITY 28_CH3I-ben_d150_cp_AB.scfp WAS UPDATED ****
+----------------
+ORBITAL ENERGIES
+----------------
+
+  NO   OCC          E(Eh)            E(eV) 
+   0   2.0000     -10.315360      -280.6952 
+   1   2.0000     -10.275753      -279.6175 
+   2   2.0000     -10.275491      -279.6103 
+   3   2.0000     -10.275487      -279.6102 
+   4   2.0000     -10.274964      -279.5960 
+   5   2.0000     -10.274912      -279.5946 
+   6   2.0000     -10.274654      -279.5876 
+   7   2.0000      -6.938581      -188.8084 
+   8   2.0000      -4.970867      -135.2642 
+   9   2.0000      -4.957733      -134.9068 
+  10   2.0000      -4.957729      -134.9067 
+  11   2.0000      -2.023646       -55.0662 
+  12   2.0000      -2.019935       -54.9652 
+  13   2.0000      -2.019930       -54.9651 
+  14   2.0000      -2.008798       -54.6622 
+  15   2.0000      -2.008798       -54.6622 
+  16   2.0000      -0.992000       -26.9937 
+  17   2.0000      -0.888416       -24.1750 
+  18   2.0000      -0.878860       -23.9150 
+  19   2.0000      -0.878802       -23.9134 
+  20   2.0000      -0.765161       -20.8211 
+  21   2.0000      -0.726346       -19.7649 
+  22   2.0000      -0.726295       -19.7635 
+  23   2.0000      -0.643767       -17.5178 
+  24   2.0000      -0.575694       -15.6654 
+  25   2.0000      -0.557548       -15.1717 
+  26   2.0000      -0.550945       -14.9920 
+  27   2.0000      -0.550922       -14.9914 
+  28   2.0000      -0.531168       -14.4538 
+  29   2.0000      -0.531120       -14.4525 
+  30   2.0000      -0.485663       -13.2156 
+  31   2.0000      -0.453199       -12.3322 
+  32   2.0000      -0.446837       -12.1590 
+  33   2.0000      -0.446761       -12.1570 
+  34   2.0000      -0.351918        -9.5762 
+  35   2.0000      -0.351810        -9.5732 
+  36   2.0000      -0.347606        -9.4588 
+  37   2.0000      -0.347573        -9.4579 
+  38   0.0000       0.033567         0.9134 
+  39   0.0000       0.059126         1.6089 
+  40   0.0000       0.059280         1.6131 
+  41   0.0000       0.062850         1.7102 
+  42   0.0000       0.066621         1.8128 
+  43   0.0000       0.066721         1.8156 
+  44   0.0000       0.081849         2.2272 
+  45   0.0000       0.086895         2.3645 
+  46   0.0000       0.088177         2.3994 
+  47   0.0000       0.095709         2.6044 
+  48   0.0000       0.104149         2.8340 
+  49   0.0000       0.104192         2.8352 
+  50   0.0000       0.134412         3.6575 
+  51   0.0000       0.135585         3.6895 
+  52   0.0000       0.140381         3.8200 
+  53   0.0000       0.141495         3.8503 
+  54   0.0000       0.141919         3.8618 
+  55   0.0000       0.158185         4.3044 
+  56   0.0000       0.161055         4.3825 
+  57   0.0000       0.182622         4.9694 
+  58   0.0000       0.189853         5.1662 
+  59   0.0000       0.194592         5.2951 
+  60   0.0000       0.197991         5.3876 
+  61   0.0000       0.202703         5.5158 
+  62   0.0000       0.203220         5.5299 
+  63   0.0000       0.216635         5.8950 
+  64   0.0000       0.222277         6.0485 
+  65   0.0000       0.227264         6.1842 
+  66   0.0000       0.232903         6.3376 
+  67   0.0000       0.236887         6.4460 
+  68   0.0000       0.238383         6.4867 
+  69   0.0000       0.239735         6.5235 
+  70   0.0000       0.245271         6.6742 
+  71   0.0000       0.265423         7.2225 
+  72   0.0000       0.268642         7.3101 
+  73   0.0000       0.270146         7.3510 
+  74   0.0000       0.272009         7.4017 
+  75   0.0000       0.279640         7.6094 
+  76   0.0000       0.282685         7.6923 
+  77   0.0000       0.283875         7.7246 
+  78   0.0000       0.290792         7.9128 
+  79   0.0000       0.292399         7.9566 
+  80   0.0000       0.298819         8.1313 
+  81   0.0000       0.300055         8.1649 
+  82   0.0000       0.309408         8.4194 
+  83   0.0000       0.324134         8.8201 
+  84   0.0000       0.324232         8.8228 
+  85   0.0000       0.325435         8.8555 
+  86   0.0000       0.326042         8.8721 
+  87   0.0000       0.343625         9.3505 
+  88   0.0000       0.347967         9.4687 
+  89   0.0000       0.352578         9.5941 
+  90   0.0000       0.353297         9.6137 
+  91   0.0000       0.358040         9.7428 
+  92   0.0000       0.361373         9.8335 
+  93   0.0000       0.373413        10.1611 
+  94   0.0000       0.376635        10.2488 
+  95   0.0000       0.384844        10.4721 
+  96   0.0000       0.387894        10.5551 
+  97   0.0000       0.392046        10.6681 
+  98   0.0000       0.393610        10.7107 
+  99   0.0000       0.399647        10.8749 
+ 100   0.0000       0.404309        11.0018 
+ 101   0.0000       0.409746        11.1498 
+ 102   0.0000       0.418955        11.4003 
+ 103   0.0000       0.420544        11.4436 
+ 104   0.0000       0.421462        11.4686 
+ 105   0.0000       0.425341        11.5741 
+ 106   0.0000       0.426808        11.6140 
+ 107   0.0000       0.431720        11.7477 
+ 108   0.0000       0.433969        11.8089 
+ 109   0.0000       0.436150        11.8683 
+ 110   0.0000       0.441086        12.0025 
+ 111   0.0000       0.443581        12.0704 
+ 112   0.0000       0.443645        12.0722 
+ 113   0.0000       0.444866        12.1054 
+ 114   0.0000       0.457481        12.4487 
+ 115   0.0000       0.460305        12.5255 
+ 116   0.0000       0.464909        12.6508 
+ 117   0.0000       0.465510        12.6672 
+ 118   0.0000       0.468408        12.7460 
+ 119   0.0000       0.490208        13.3392 
+ 120   0.0000       0.492767        13.4089 
+ 121   0.0000       0.495341        13.4789 
+ 122   0.0000       0.496268        13.5041 
+ 123   0.0000       0.514273        13.9941 
+ 124   0.0000       0.524553        14.2738 
+ 125   0.0000       0.527687        14.3591 
+ 126   0.0000       0.535187        14.5632 
+ 127   0.0000       0.536377        14.5955 
+ 128   0.0000       0.552175        15.0255 
+ 129   0.0000       0.555340        15.1116 
+ 130   0.0000       0.559237        15.2176 
+ 131   0.0000       0.559542        15.2259 
+ 132   0.0000       0.581863        15.8333 
+ 133   0.0000       0.585655        15.9365 
+ 134   0.0000       0.588502        16.0140 
+ 135   0.0000       0.589720        16.0471 
+ 136   0.0000       0.593343        16.1457 
+ 137   0.0000       0.615790        16.7565 
+ 138   0.0000       0.631215        17.1762 
+ 139   0.0000       0.635251        17.2861 
+ 140   0.0000       0.636235        17.3128 
+ 141   0.0000       0.639843        17.4110 
+ 142   0.0000       0.648423        17.6445 
+ 143   0.0000       0.651872        17.7383 
+ 144   0.0000       0.652379        17.7521 
+ 145   0.0000       0.655955        17.8494 
+ 146   0.0000       0.671547        18.2737 
+ 147   0.0000       0.680005        18.5039 
+ 148   0.0000       0.686992        18.6940 
+ 149   0.0000       0.694590        18.9007 
+ 150   0.0000       0.731962        19.9177 
+ 151   0.0000       0.734192        19.9784 
+ 152   0.0000       0.735801        20.0222 
+ 153   0.0000       0.740406        20.1475 
+ 154   0.0000       0.760043        20.6818 
+ 155   0.0000       0.760743        20.7009 
+ 156   0.0000       0.763809        20.7843 
+ 157   0.0000       0.764378        20.7998 
+ 158   0.0000       0.769405        20.9366 
+ 159   0.0000       0.777913        21.1681 
+ 160   0.0000       0.778098        21.1731 
+ 161   0.0000       0.778535        21.1850 
+ 162   0.0000       0.786650        21.4058 
+ 163   0.0000       0.787000        21.4154 
+ 164   0.0000       0.806242        21.9390 
+ 165   0.0000       0.821215        22.3464 
+ 166   0.0000       0.821877        22.3644 
+ 167   0.0000       0.824357        22.4319 
+ 168   0.0000       0.833372        22.6772 
+ 169   0.0000       0.833786        22.6885 
+ 170   0.0000       0.852073        23.1861 
+ 171   0.0000       0.856489        23.3063 
+ 172   0.0000       0.859376        23.3848 
+ 173   0.0000       0.863901        23.5079 
+ 174   0.0000       0.877993        23.8914 
+ 175   0.0000       0.902491        24.5580 
+ 176   0.0000       0.906153        24.6577 
+ 177   0.0000       0.911019        24.7901 
+ 178   0.0000       0.918370        24.9901 
+ 179   0.0000       0.931733        25.3537 
+ 180   0.0000       0.969859        26.3912 
+ 181   0.0000       0.986776        26.8515 
+ 182   0.0000       0.998525        27.1713 
+ 183   0.0000       1.002675        27.2842 
+ 184   0.0000       1.004014        27.3206 
+ 185   0.0000       1.004990        27.3472 
+ 186   0.0000       1.021855        27.8061 
+ 187   0.0000       1.044504        28.4224 
+ 188   0.0000       1.045489        28.4492 
+ 189   0.0000       1.069794        29.1106 
+ 190   0.0000       1.074238        29.2315 
+ 191   0.0000       1.075160        29.2566 
+ 192   0.0000       1.088771        29.6270 
+ 193   0.0000       1.098971        29.9045 
+ 194   0.0000       1.099983        29.9321 
+ 195   0.0000       1.112501        30.2727 
+ 196   0.0000       1.136119        30.9154 
+ 197   0.0000       1.136641        30.9296 
+ 198   0.0000       1.177645        32.0453 
+ 199   0.0000       1.178005        32.0551 
+ 200   0.0000       1.214140        33.0384 
+ 201   0.0000       1.215471        33.0747 
+ 202   0.0000       1.222621        33.2692 
+ 203   0.0000       1.270830        34.5810 
+ 204   0.0000       1.347903        36.6783 
+ 205   0.0000       1.348966        36.7072 
+ 206   0.0000       1.359995        37.0074 
+ 207   0.0000       1.362497        37.0754 
+ 208   0.0000       1.383622        37.6503 
+ 209   0.0000       1.384946        37.6863 
+ 210   0.0000       1.406922        38.2843 
+ 211   0.0000       1.424669        38.7672 
+ 212   0.0000       1.425045        38.7774 
+ 213   0.0000       1.484159        40.3860 
+ 214   0.0000       1.484336        40.3908 
+ 215   0.0000       1.565861        42.6092 
+ 216   0.0000       1.571146        42.7531 
+ 217   0.0000       1.571351        42.7586 
+ 218   0.0000       1.596181        43.4343 
+ 219   0.0000       1.596469        43.4421 
+ 220   0.0000       1.630112        44.3576 
+ 221   0.0000       1.632077        44.4111 
+ 222   0.0000       1.646418        44.8013 
+ 223   0.0000       1.689907        45.9847 
+ 224   0.0000       1.695777        46.1444 
+ 225   0.0000       1.707925        46.4750 
+ 226   0.0000       1.717806        46.7439 
+ 227   0.0000       1.728712        47.0406 
+ 228   0.0000       1.746402        47.5220 
+ 229   0.0000       1.765682        48.0466 
+ 230   0.0000       1.771396        48.2021 
+ 231   0.0000       1.774723        48.2927 
+ 232   0.0000       1.776003        48.3275 
+ 233   0.0000       1.800670        48.9987 
+ 234   0.0000       1.803141        49.0660 
+ 235   0.0000       1.834096        49.9083 
+ 236   0.0000       1.835928        49.9581 
+ 237   0.0000       1.837905        50.0119 
+ 238   0.0000       1.871317        50.9211 
+ 239   0.0000       1.894237        51.5448 
+ 240   0.0000       1.897983        51.6468 
+ 241   0.0000       1.952607        53.1331 
+ 242   0.0000       1.982302        53.9412 
+ 243   0.0000       1.982716        53.9524 
+ 244   0.0000       2.004667        54.5498 
+ 245   0.0000       2.007329        54.6222 
+ 246   0.0000       2.008056        54.6420 
+ 247   0.0000       2.018109        54.9155 
+ 248   0.0000       2.033349        55.3302 
+ 249   0.0000       2.033419        55.3321 
+ 250   0.0000       2.035425        55.3867 
+ 251   0.0000       2.036302        55.4106 
+ 252   0.0000       2.042099        55.5683 
+ 253   0.0000       2.075283        56.4713 
+ 254   0.0000       2.076297        56.4989 
+ 255   0.0000       2.160246        58.7833 
+ 256   0.0000       2.196995        59.7833 
+ 257   0.0000       2.197065        59.7852 
+ 258   0.0000       2.259759        61.4912 
+ 259   0.0000       2.267492        61.7016 
+ 260   0.0000       2.267980        61.7149 
+ 261   0.0000       2.301377        62.6237 
+ 262   0.0000       2.323834        63.2347 
+ 263   0.0000       2.386373        64.9365 
+ 264   0.0000       2.386695        64.9453 
+ 265   0.0000       2.400010        65.3076 
+ 266   0.0000       2.400122        65.3106 
+ 267   0.0000       2.438622        66.3583 
+ 268   0.0000       2.512286        68.3628 
+ 269   0.0000       2.517520        68.5052 
+ 270   0.0000       2.518069        68.5201 
+ 271   0.0000       2.528052        68.7918 
+ 272   0.0000       2.528585        68.8063 
+ 273   0.0000       2.539430        69.1014 
+ 274   0.0000       2.581640        70.2500 
+ 275   0.0000       2.646995        72.0284 
+ 276   0.0000       2.647155        72.0327 
+ 277   0.0000       2.698878        73.4402 
+ 278   0.0000       2.717931        73.9587 
+ 279   0.0000       2.718004        73.9606 
+ 280   0.0000       2.745282        74.7029 
+ 281   0.0000       2.751629        74.8756 
+ 282   0.0000       2.752411        74.8969 
+ 283   0.0000       2.783693        75.7481 
+ 284   0.0000       2.797852        76.1334 
+ 285   0.0000       2.827083        76.9289 
+ 286   0.0000       2.827487        76.9398 
+ 287   0.0000       2.894727        78.7695 
+ 288   0.0000       2.894953        78.7757 
+ 289   0.0000       2.922244        79.5183 
+ 290   0.0000       2.931146        79.7605 
+ 291   0.0000       2.931511        79.7705 
+ 292   0.0000       2.953675        80.3736 
+ 293   0.0000       2.957231        80.4703 
+ 294   0.0000       2.957785        80.4854 
+ 295   0.0000       2.991034        81.3902 
+ 296   0.0000       3.001813        81.6835 
+ 297   0.0000       3.026240        82.3482 
+ 298   0.0000       3.026314        82.3502 
+ 299   0.0000       3.046362        82.8957 
+ 300   0.0000       3.048764        82.9611 
+ 301   0.0000       3.092041        84.1387 
+ 302   0.0000       3.092416        84.1489 
+ 303   0.0000       3.136362        85.3448 
+ 304   0.0000       3.136460        85.3474 
+ 305   0.0000       3.168349        86.2152 
+ 306   0.0000       3.173802        86.3636 
+ 307   0.0000       3.203813        87.1802 
+ 308   0.0000       3.211529        87.3901 
+ 309   0.0000       3.212081        87.4052 
+ 310   0.0000       3.227248        87.8179 
+ 311   0.0000       3.232054        87.9487 
+ 312   0.0000       3.233614        87.9911 
+ 313   0.0000       3.233873        87.9981 
+ 314   0.0000       3.281675        89.2989 
+ 315   0.0000       3.282019        89.3083 
+ 316   0.0000       3.290857        89.5488 
+ 317   0.0000       3.292646        89.5975 
+ 318   0.0000       3.352610        91.2292 
+ 319   0.0000       3.352636        91.2299 
+ 320   0.0000       3.406160        92.6863 
+ 321   0.0000       3.406455        92.6944 
+ 322   0.0000       3.427079        93.2556 
+ 323   0.0000       3.450351        93.8888 
+ 324   0.0000       3.458292        94.1049 
+ 325   0.0000       3.458379        94.1073 
+ 326   0.0000       3.467375        94.3521 
+ 327   0.0000       3.476908        94.6115 
+ 328   0.0000       3.477028        94.6147 
+ 329   0.0000       3.481210        94.7285 
+ 330   0.0000       3.495405        95.1148 
+ 331   0.0000       3.496233        95.1373 
+ 332   0.0000       3.526302        95.9556 
+ 333   0.0000       3.541973        96.3820 
+ 334   0.0000       3.542315        96.3913 
+ 335   0.0000       3.573133        97.2299 
+ 336   0.0000       3.573353        97.2359 
+ 337   0.0000       3.583336        97.5075 
+ 338   0.0000       3.621429        98.5441 
+ 339   0.0000       3.658594        99.5554 
+ 340   0.0000       3.666567        99.7724 
+ 341   0.0000       3.666761        99.7776 
+ 342   0.0000       3.695860       100.5695 
+ 343   0.0000       3.696197       100.5786 
+ 344   0.0000       3.739072       101.7453 
+ 345   0.0000       3.741544       101.8126 
+ 346   0.0000       3.749155       102.0197 
+ 347   0.0000       3.849068       104.7385 
+ 348   0.0000       3.849255       104.7435 
+ 349   0.0000       3.872051       105.3639 
+ 350   0.0000       3.872235       105.3689 
+ 351   0.0000       3.923710       106.7696 
+ 352   0.0000       3.956247       107.6550 
+ 353   0.0000       4.132711       112.4568 
+ 354   0.0000       4.177556       113.6771 
+ 355   0.0000       4.251125       115.6790 
+ 356   0.0000       4.251774       115.6966 
+ 357   0.0000       4.257404       115.8499 
+ 358   0.0000       4.288039       116.6835 
+ 359   0.0000       4.288123       116.6858 
+ 360   0.0000       4.336807       118.0105 
+ 361   0.0000       4.337310       118.0242 
+ 362   0.0000       4.352030       118.4248 
+ 363   0.0000       4.352400       118.4348 
+ 364   0.0000       4.400619       119.7469 
+ 365   0.0000       4.401029       119.7581 
+ 366   0.0000       4.402814       119.8067 
+ 367   0.0000       4.403626       119.8288 
+ 368   0.0000       4.419625       120.2641 
+ 369   0.0000       4.471221       121.6681 
+ 370   0.0000       4.471452       121.6744 
+ 371   0.0000       4.577536       124.5611 
+ 372   0.0000       4.693636       127.7203 
+ 373   0.0000       4.750616       129.2708 
+ 374   0.0000       4.798125       130.5636 
+ 375   0.0000       4.879214       132.7702 
+ 376   0.0000       4.880172       132.7962 
+ 377   0.0000       4.963542       135.0648 
+ 378   0.0000       4.963587       135.0661 
+ 379   0.0000       5.108265       139.0030 
+ 380   0.0000       5.108365       139.0057 
+ 381   0.0000       5.340370       145.3189 
+ 382   0.0000       5.340398       145.3196 
+ 383   0.0000       5.391058       146.6982 
+ 384   0.0000       5.438846       147.9985 
+ 385   0.0000       5.650652       153.7621 
+ 386   0.0000       5.801707       157.8725 
+ 387   0.0000      22.365561       608.5979 
+ 388   0.0000      22.389424       609.2472 
+ 389   0.0000      22.825950       621.1257 
+ 390   0.0000      22.828136       621.1852 
+ 391   0.0000      22.942991       624.3105 
+ 392   0.0000      22.943416       624.3221 
+ 393   0.0000      23.364768       635.7877 
+ 394   0.0000      34.756447       945.7710 
+ 395   0.0000      34.756518       945.7729 
+ 396   0.0000      34.999065       952.3730 
+ 397   0.0000      43.069190      1171.9723 
+ 398   0.0000     118.420641      3222.3895 
+
+                    ********************************
+                    * MULLIKEN POPULATION ANALYSIS *
+                    ********************************
+
+-----------------------
+MULLIKEN ATOMIC CHARGES
+-----------------------
+   0 I :   -0.015468
+   1 C :   -0.534791
+   2 H :    0.181429
+   3 H :    0.184480
+   4 H :    0.181791
+   5 C :   -0.261661
+   6 C :   -0.259242
+   7 C :   -0.258283
+   8 H :    0.259896
+   9 H :    0.260558
+  10 C :   -0.260998
+  11 C :   -0.264530
+  12 H :    0.262823
+  13 C :   -0.267540
+  14 H :    0.264449
+  15 H :    0.263037
+  16 H :    0.264051
+Sum of atomic charges:    0.0000000
+
+--------------------------------
+MULLIKEN REDUCED ORBITAL CHARGES
+--------------------------------
+  0 I s       :     3.975860  s :     3.975860
+      pz      :     3.968989  p :    10.979589
+      px      :     3.953845
+      py      :     3.056755
+      dz2     :     2.007051  d :    10.048070
+      dxz     :     2.000190
+      dyz     :     2.009631
+      dx2y2   :     2.020478
+      dxy     :     2.010719
+      f0      :     0.001000  f :     0.011950
+      f+1     :     0.000209
+      f-1     :     0.002436
+      f+2     :     0.001575
+      f-2     :     0.000137
+      f+3     :     0.002725
+      f-3     :     0.003869
+  1 C s       :     3.107343  s :     3.107343
+      pz      :     1.184327  p :     3.318334
+      px      :     1.179781
+      py      :     0.954226
+      dz2     :     0.010735  d :     0.106914
+      dxz     :     0.008950
+      dyz     :     0.036431
+      dx2y2   :     0.015863
+      dxy     :     0.034934
+      f0      :     0.000636  f :     0.002201
+      f+1     :     0.000025
+      f-1     :     0.000289
+      f+2     :     0.000463
+      f-2     :    -0.000080
+      f+3     :     0.000353
+      f-3     :     0.000515
+  2 H s       :     0.781133  s :     0.781133
+      pz      :     0.028411  p :     0.037437
+      px      :     0.000601
+      py      :     0.008425
+  3 H s       :     0.778054  s :     0.778054
+      pz      :     0.006816  p :     0.037466
+      px      :     0.024153
+      py      :     0.006497
+  4 H s       :     0.780780  s :     0.780780
+      pz      :     0.008712  p :     0.037429
+      px      :     0.018179
+      py      :     0.010538
+  5 C s       :     3.426398  s :     3.426398
+      pz      :     0.861399  p :     2.765815
+      px      :     0.946507
+      py      :     0.957909
+      dz2     :     0.009133  d :     0.062110
+      dxz     :     0.027147
+      dyz     :     0.017689
+      dx2y2   :    -0.001379
+      dxy     :     0.009520
+      f0      :     0.000936  f :     0.007337
+      f+1     :     0.002104
+      f-1     :     0.001408
+      f+2     :     0.000767
+      f-2     :     0.000424
+      f+3     :     0.000721
+      f-3     :     0.000977
+  6 C s       :     3.423053  s :     3.423053
+      pz      :     0.986682  p :     2.765286
+      px      :     0.822517
+      py      :     0.956088
+      dz2     :     0.025014  d :     0.063563
+      dxz     :    -0.009437
+      dyz     :     0.004344
+      dx2y2   :     0.024357
+      dxy     :     0.019286
+      f0      :     0.000871  f :     0.007340
+      f+1     :     0.001948
+      f-1     :     0.000155
+      f+2     :     0.000873
+      f-2     :     0.001068
+      f+3     :     0.000853
+      f-3     :     0.001572
+  7 C s       :     3.426729  s :     3.426729
+      pz      :     0.859886  p :     2.758847
+      px      :     0.945767
+      py      :     0.953195
+      dz2     :     0.006114  d :     0.065365
+      dxz     :     0.028225
+      dyz     :     0.018551
+      dx2y2   :     0.000931
+      dxy     :     0.011544
+      f0      :     0.000933  f :     0.007342
+      f+1     :     0.002113
+      f-1     :     0.001405
+      f+2     :     0.000748
+      f-2     :     0.000439
+      f+3     :     0.000689
+      f-3     :     0.001015
+  8 H s       :     0.732975  s :     0.732975
+      pz      :    -0.006432  p :     0.007130
+      px      :    -0.003609
+      py      :     0.017170
+  9 H s       :     0.732891  s :     0.732891
+      pz      :    -0.000701  p :     0.006552
+      px      :    -0.008324
+      py      :     0.015576
+ 10 C s       :     3.427742  s :     3.427742
+      pz      :     0.861732  p :     2.758570
+      px      :     0.942769
+      py      :     0.954069
+      dz2     :     0.010566  d :     0.067341
+      dxz     :     0.031365
+      dyz     :     0.015407
+      dx2y2   :     0.002776
+      dxy     :     0.007227
+      f0      :     0.000932  f :     0.007344
+      f+1     :     0.002114
+      f-1     :     0.001406
+      f+2     :     0.000753
+      f-2     :     0.000436
+      f+3     :     0.000691
+      f-3     :     0.001012
+ 11 C s       :     3.423853  s :     3.423853
+      pz      :     0.986592  p :     2.765819
+      px      :     0.826543
+      py      :     0.952684
+      dz2     :     0.026338  d :     0.067514
+      dxz     :    -0.011657
+      dyz     :     0.005666
+      dx2y2   :     0.024717
+      dxy     :     0.022449
+      f0      :     0.000868  f :     0.007344
+      f+1     :     0.001950
+      f-1     :     0.000157
+      f+2     :     0.000872
+      f-2     :     0.001069
+      f+3     :     0.000853
+      f-3     :     0.001574
+ 12 H s       :     0.731804  s :     0.731804
+      pz      :    -0.006783  p :     0.005373
+      px      :    -0.003926
+      py      :     0.016081
+ 13 C s       :     3.429196  s :     3.429196
+      pz      :     0.863916  p :     2.763068
+      px      :     0.944323
+      py      :     0.954829
+      dz2     :     0.006764  d :     0.067933
+      dxz     :     0.032158
+      dyz     :     0.017160
+      dx2y2   :     0.004391
+      dxy     :     0.007461
+      f0      :     0.000932  f :     0.007343
+      f+1     :     0.002108
+      f-1     :     0.001414
+      f+2     :     0.000768
+      f-2     :     0.000421
+      f+3     :     0.000724
+      f-3     :     0.000976
+ 14 H s       :     0.731119  s :     0.731119
+      pz      :    -0.006867  p :     0.004432
+      px      :    -0.002341
+      py      :     0.013640
+ 15 H s       :     0.732254  s :     0.732254
+      pz      :    -0.001781  p :     0.004709
+      px      :    -0.007909
+      py      :     0.014399
+ 16 H s       :     0.731489  s :     0.731489
+      pz      :    -0.006719  p :     0.004460
+      px      :    -0.002688
+      py      :     0.013867
+
+
+                     *******************************
+                     * LOEWDIN POPULATION ANALYSIS *
+                     *******************************
+
+----------------------
+LOEWDIN ATOMIC CHARGES
+----------------------
+   0 I :    0.633474
+   1 C :   -0.605516
+   2 H :   -0.011222
+   3 H :   -0.011009
+   4 H :   -0.011132
+   5 C :   -0.097398
+   6 C :   -0.097455
+   7 C :   -0.097473
+   8 H :    0.098397
+   9 H :    0.098421
+  10 C :   -0.097579
+  11 C :   -0.097623
+  12 H :    0.098443
+  13 C :   -0.097606
+  14 H :    0.098447
+  15 H :    0.098424
+  16 H :    0.098404
+
+-------------------------------
+LOEWDIN REDUCED ORBITAL CHARGES
+-------------------------------
+  0 I s       :     3.529136  s :     3.529136
+      pz      :     3.787703  p :    10.624156
+      px      :     3.775403
+      py      :     3.061051
+      dz2     :     2.021748  d :    10.192294
+      dxz     :     2.000953
+      dyz     :     2.052016
+      dx2y2   :     2.064068
+      dxy     :     2.053510
+      f0      :     0.001841  f :     0.020939
+      f+1     :     0.000375
+      f-1     :     0.004103
+      f+2     :     0.002883
+      f-2     :     0.000207
+      f+3     :     0.004936
+      f-3     :     0.006595
+  1 C s       :     2.863400  s :     2.863400
+      pz      :     1.068925  p :     3.102151
+      px      :     1.067186
+      py      :     0.966040
+      dz2     :     0.079867  d :     0.622907
+      dxz     :     0.039803
+      dyz     :     0.170478
+      dx2y2   :     0.162040
+      dxy     :     0.170719
+      f0      :     0.003152  f :     0.017057
+      f+1     :     0.000215
+      f-1     :     0.002866
+      f+2     :     0.002766
+      f-2     :     0.002249
+      f+3     :     0.002578
+      f-3     :     0.003230
+  2 H s       :     0.738306  s :     0.738306
+      pz      :     0.117296  p :     0.272916
+      px      :     0.066030
+      py      :     0.089589
+  3 H s       :     0.738204  s :     0.738204
+      pz      :     0.076851  p :     0.272805
+      px      :     0.110556
+      py      :     0.085398
+  4 H s       :     0.738275  s :     0.738275
+      pz      :     0.080203  p :     0.272857
+      px      :     0.097666
+      py      :     0.094987
+  5 C s       :     2.683635  s :     2.683635
+      pz      :     0.977247  p :     2.681091
+      px      :     0.944332
+      py      :     0.759512
+      dz2     :     0.176388  d :     0.688677
+      dxz     :     0.253596
+      dyz     :     0.115812
+      dx2y2   :     0.083385
+      dxy     :     0.059496
+      f0      :     0.007854  f :     0.043995
+      f+1     :     0.014773
+      f-1     :     0.006028
+      f+2     :     0.004932
+      f-2     :     0.003020
+      f+3     :     0.004098
+      f-3     :     0.003289
+  6 C s       :     2.683623  s :     2.683623
+      pz      :     0.930050  p :     2.681038
+      px      :     0.991598
+      py      :     0.759390
+      dz2     :     0.203556  d :     0.688766
+      dxz     :     0.169682
+      dyz     :     0.033073
+      dx2y2   :     0.140503
+      dxy     :     0.141951
+      f0      :     0.004938  f :     0.044027
+      f+1     :     0.014074
+      f-1     :     0.000223
+      f+2     :     0.007089
+      f-2     :     0.007510
+      f+3     :     0.005591
+      f-3     :     0.004602
+  7 C s       :     2.683639  s :     2.683639
+      pz      :     0.977046  p :     2.681017
+      px      :     0.944984
+      py      :     0.758988
+      dz2     :     0.176068  d :     0.688765
+      dxz     :     0.254580
+      dyz     :     0.115057
+      dx2y2   :     0.081886
+      dxy     :     0.061175
+      f0      :     0.007857  f :     0.044052
+      f+1     :     0.014843
+      f-1     :     0.005982
+      f+2     :     0.004962
+      f-2     :     0.002981
+      f+3     :     0.004012
+      f-3     :     0.003415
+  8 H s       :     0.702978  s :     0.702978
+      pz      :     0.059197  p :     0.198625
+      px      :     0.082693
+      py      :     0.056735
+  9 H s       :     0.703029  s :     0.703029
+      pz      :     0.094433  p :     0.198550
+      px      :     0.047550
+      py      :     0.056568
+ 10 C s       :     2.683665  s :     2.683665
+      pz      :     0.977352  p :     2.681077
+      px      :     0.944833
+      py      :     0.758892
+      dz2     :     0.176039  d :     0.688750
+      dxz     :     0.254846
+      dyz     :     0.114967
+      dx2y2   :     0.081912
+      dxy     :     0.060987
+      f0      :     0.007867  f :     0.044085
+      f+1     :     0.014861
+      f-1     :     0.005995
+      f+2     :     0.004972
+      f-2     :     0.002975
+      f+3     :     0.004021
+      f-3     :     0.003395
+ 11 C s       :     2.683695  s :     2.683695
+      pz      :     0.929830  p :     2.681107
+      px      :     0.991772
+      py      :     0.759506
+      dz2     :     0.203559  d :     0.688727
+      dxz     :     0.169740
+      dyz     :     0.033119
+      dx2y2   :     0.140380
+      dxy     :     0.141930
+      f0      :     0.004936  f :     0.044093
+      f+1     :     0.014097
+      f-1     :     0.000234
+      f+2     :     0.007097
+      f-2     :     0.007513
+      f+3     :     0.005600
+      f-3     :     0.004615
+ 12 H s       :     0.703060  s :     0.703060
+      pz      :     0.059243  p :     0.198497
+      px      :     0.082297
+      py      :     0.056956
+ 13 C s       :     2.683737  s :     2.683737
+      pz      :     0.977399  p :     2.681072
+      px      :     0.944298
+      py      :     0.759375
+      dz2     :     0.176422  d :     0.688701
+      dxz     :     0.253837
+      dyz     :     0.115751
+      dx2y2   :     0.083297
+      dxy     :     0.059393
+      f0      :     0.007872  f :     0.044097
+      f+1     :     0.014810
+      f-1     :     0.006046
+      f+2     :     0.004944
+      f-2     :     0.003022
+      f+3     :     0.004111
+      f-3     :     0.003291
+ 14 H s       :     0.703126  s :     0.703126
+      pz      :     0.059279  p :     0.198427
+      px      :     0.082329
+      py      :     0.056820
+ 15 H s       :     0.703179  s :     0.703179
+      pz      :     0.094318  p :     0.198397
+      px      :     0.047565
+      py      :     0.056513
+ 16 H s       :     0.703203  s :     0.703203
+      pz      :     0.059162  p :     0.198393
+      px      :     0.082687
+      py      :     0.056544
+
+
+                      *****************************
+                      * MAYER POPULATION ANALYSIS *
+                      *****************************
+
+  NA   - Mulliken gross atomic population
+  ZA   - Total nuclear charge
+  QA   - Mulliken gross atomic charge
+  VA   - Mayer's total valence
+  BVA  - Mayer's bonded valence
+  FA   - Mayer's free valence
+
+  ATOM       NA         ZA         QA         VA         BVA        FA
+  0 I     25.0155    25.0000    -0.0155     1.0925     1.0925     0.0000
+  1 C      6.5348     6.0000    -0.5348     3.9632     3.9632    -0.0000
+  2 H      0.8186     1.0000     0.1814     1.0242     1.0242    -0.0000
+  3 H      0.8155     1.0000     0.1845     1.0207     1.0207     0.0000
+  4 H      0.8182     1.0000     0.1818     1.0242     1.0242    -0.0000
+  5 C      6.2617     6.0000    -0.2617     3.6053     3.6053     0.0000
+  6 C      6.2592     6.0000    -0.2592     3.6157     3.6157    -0.0000
+  7 C      6.2583     6.0000    -0.2583     3.6199     3.6199     0.0000
+  8 H      0.7401     1.0000     0.2599     0.8383     0.8383     0.0000
+  9 H      0.7394     1.0000     0.2606     0.8368     0.8368     0.0000
+ 10 C      6.2610     6.0000    -0.2610     3.6289     3.6289    -0.0000
+ 11 C      6.2645     6.0000    -0.2645     3.6390     3.6390     0.0000
+ 12 H      0.7372     1.0000     0.2628     0.8325     0.8325     0.0000
+ 13 C      6.2675     6.0000    -0.2675     3.6345     3.6345    -0.0000
+ 14 H      0.7356     1.0000     0.2644     0.8296     0.8296     0.0000
+ 15 H      0.7370     1.0000     0.2630     0.8309     0.8309     0.0000
+ 16 H      0.7359     1.0000     0.2641     0.8293     0.8293    -0.0000
+
+  Mayer bond orders larger than 0.100000
+B(  0-I ,  1-C ) :   1.0433 B(  1-C ,  2-H ) :   0.9722 B(  1-C ,  3-H ) :   0.9743 
+B(  1-C ,  4-H ) :   0.9732 B(  5-C ,  6-C ) :   1.4016 B(  5-C ,  7-C ) :   1.4030 
+B(  5-C ,  8-H ) :   0.8607 B(  6-C ,  9-H ) :   0.8598 B(  6-C , 10-C ) :   1.4132 
+B(  7-C , 11-C ) :   1.4178 B(  7-C , 12-H ) :   0.8588 B( 10-C , 13-C ) :   1.4148 
+B( 10-C , 14-H ) :   0.8575 B( 11-C , 13-C ) :   1.4159 B( 11-C , 15-H ) :   0.8578 
+B( 13-C , 16-H ) :   0.8579 
+
+-------
+TIMINGS
+-------
+
+Total SCF time: 0 days 0 hours 1 min 9 sec 
+
+Total time                  ....      69.669 sec
+Sum of individual times     ....      66.342 sec  ( 95.2%)
+
+Fock matrix formation       ....      48.451 sec  ( 69.5%)
+  Split-RI-J                ....       9.116 sec  ( 18.8% of F)
+  Chain of spheres X        ....      17.841 sec  ( 36.8% of F)
+  XC integration            ....       6.139 sec  ( 12.7% of F)
+    Basis function eval.    ....       0.320 sec  (  5.2% of XC)
+    Density eval.           ....       0.465 sec  (  7.6% of XC)
+    XC-Functional eval.     ....       0.174 sec  (  2.8% of XC)
+    XC-Potential eval.      ....       0.603 sec  (  9.8% of XC)
+Diagonalization             ....       4.724 sec  (  6.8%)
+Density matrix formation    ....       0.250 sec  (  0.4%)
+Population analysis         ....       0.446 sec  (  0.6%)
+Initial guess               ....       1.449 sec  (  2.1%)
+Orbital Transformation      ....       0.000 sec  (  0.0%)
+Orbital Orthonormalization  ....       0.000 sec  (  0.0%)
+DIIS solution               ....       6.483 sec  (  9.3%)
+SOSCF solution              ....       2.174 sec  (  3.1%)
+Grid generation             ....       2.365 sec  (  3.4%)
+
+Maximum memory used throughout the entire SCF-calculation: 85.7 MB
+
+-------------------------   --------------------
+FINAL SINGLE POINT ENERGY      -569.869123514916
+-------------------------   --------------------
+
+
+                            ***************************************
+                            *     ORCA property calculations      *
+                            ***************************************
+
+                                    ---------------------
+                                    Active property flags
+                                    ---------------------
+   (+) Dipole Moment
+
+
+------------------------------------------------------------------------------
+                       ORCA ELECTRIC PROPERTIES CALCULATION
+------------------------------------------------------------------------------
+
+Dipole Moment Calculation                       ... on
+Quadrupole Moment Calculation                   ... off
+Polarizability Calculation                      ... off
+GBWName                                         ... 28_CH3I-ben_d150_cp_AB.gbw
+Electron density                                ... 28_CH3I-ben_d150_cp_AB.scfp
+The origin for moment calculation is the CENTER OF MASS  = (-0.111588, -3.014097  4.199204)
+
+-------------
+DIPOLE MOMENT
+-------------
+                                X             Y             Z
+Electronic contribution:    -12.19320    -137.92271     -27.02515
+Nuclear contribution   :     12.28654     137.29227      27.03146
+                        -----------------------------------------
+Total Dipole Moment    :      0.09334      -0.63044       0.00630
+                        -----------------------------------------
+Magnitude (a.u.)       :      0.63734
+Magnitude (Debye)      :      1.61999
+
+
+
+--------------------
+Rotational spectrum 
+--------------------
+ 
+Rotational constants in cm-1:     0.093171     0.009310     0.009307 
+Rotational constants in MHz :  2793.186809   279.107085   279.024231 
+
+ Dipole components along the rotational axes: 
+x,y,z [a.u.] :     0.614005    -0.170729    -0.007311 
+x,y,z [Debye]:     1.560676    -0.433960    -0.018583 
+
+ 
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   cn275
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[cn275:84791] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84789] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84801] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84793] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84836] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84820] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84843] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84795] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84834] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84819] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84838] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84849] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84810] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84799] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84837] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84833] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84835] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84825] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84842] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84797] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84800] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84785] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84787] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84798] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84786] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84809] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84827] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84792] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84788] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84794] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84826] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84830] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84846] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84811] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84784] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84839] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84816] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84790] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84796] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84808] common_ucx.c:364  Warning: UCX is unable to handle VM_UNMAP event. This may cause performance degradation or data corruption. Pls try adding --mca opal_common_ucx_opal_mem_hooks 1 to mpirun/oshrun command line to resolve this issue.
+[cn275:84774] 39 more processes have sent help message help-mpi-btl-openib.txt / error in device init
+[cn275:84774] Set MCA parameter "orte_base_help_aggregate" to 0 to see all help / error messages
+
+Timings for individual modules:
+
+Sum of individual times         ...       75.599 sec (=   1.260 min)
+GTO integral calculation        ...        3.524 sec (=   0.059 min)   4.7 %
+SCF iterations                  ...       72.075 sec (=   1.201 min)  95.3 %
+                             ****ORCA TERMINATED NORMALLY****
+TOTAL RUN TIME: 0 days 0 hours 1 minutes 20 seconds 345 msec
