@@ -12,7 +12,7 @@ Each set folder contains `inputs/` and `outputs/`. An output has the same name a
 | `inputs/orca_cp/`, `outputs/orca_cp/` | ORCA single points for the counterpoise energy: dimer (`_cp_AB`) and each fragment with the ghost basis of the other (`_cp_A`, `_cp_B`) |
 | `inputs/qchem/`, `outputs/qchem/` | Q-Chem NBO jobs (no second-order table was printed; see below) |
 | `inputs/qchem_eda/`, `outputs/qchem_eda/` | Q-Chem ALMO-EDA jobs |
-| `inputs/manifests/` | BondX manifest of each model (every QM atom in input order, with its source atom, fragment, and charge) |
+| `inputs/manifests/` | BondX manifest of each model (every QM atom in input order, with its source atom, fragment, and charge). Set K and `hIYD_published/` have *reading manifests*, built from the geometry of each output because their inputs were not written by BondX Studio: fragments from covalent bonds (1.25 × sum of covalent radii), fragment 1 = the molecule holding the iodine, and every N, O, and S atom and five- or six-membered ring of fragment 2 as a candidate |
 | `inputs/xyz/` | Cartesian coordinates of each model |
 | `inputs/mm_charges/` | MM point charges of the QM/MM models (set F) |
 
@@ -29,7 +29,7 @@ Each set folder contains `inputs/` and `outputs/`. An output has the same name a
 | G_poor_lewis_bases | 17 hIYD frames: 12 contacts with poor Lewis bases and 5 Lewis-base controls, default BondX options | 17 Gaussian NBO | 17 |
 | J_4dst_amide | 4DST Cl···N Gly75 with the intact amide (gas cluster, PCM cluster, QM/MM) | 3 Gaussian NBO | 3 |
 | K_hiyd_amide | 18 published hIYD backbone-N poses with an acetyl cap | 18 Gaussian NBO | 18 |
-| hIYD_published | 56 archived QM-cluster jobs of the earlier hIYD study, folders C1–C3 = pathways A–C | 56 (`.com`) | 56 (`.log`) |
+| hIYD_published | 56 archived QM-cluster jobs of the earlier hIYD study, folders C1–C3 = pathways A–C; reading manifests in `manifests/` | 56 (`.com`) | 56 (`.log`) |
 
 Total of sets A–K: 2238 input files (1172 NBO, 242 EDA, 824 CP) and 1856 output files.
 
@@ -51,7 +51,7 @@ Iodine uses the def2 effective core potential. Protein cluster models with PCM u
 | Jobs | Outcome |
 |---|---|
 | Gaussian NBO, sets A–F (370) and G, J (20) | All terminated normally; all matched their manifests atom by atom |
-| Gaussian NBO, set K (18) | 17 terminated normally; 1 (`hiyd_pub_C3_ALA279_amide`, pathway C) stopped in the NBO step after the complete NBO analysis had been printed. No manifest |
+| Gaussian NBO, set K (18) | 17 terminated normally; 1 (`hiyd_pub_C3_ALA279_amide`, pathway C) stopped in the NBO step after the complete NBO analysis had been printed. Read with reading manifests |
 | ORCA NBO (382) | Not run |
 | Q-Chem NBO (382) | No second-order perturbation table, so no NBO value comes from Q-Chem. 343 jobs ran with NBO 1 but without the `$nbo E2PERT` block (the input files here are as run); 12 def2-QZVP jobs of set D stopped because the NBO 5 of Q-Chem does not support pure g functions; the 27 PCM-cluster jobs of set F stopped at the input check, because the run used the keyword `SolventDielectric` in the `$solvent` section (the files here are the inputs as BondX Studio writes them) |
 | Q-Chem ALMO-EDA (242) | 239 finished; 3 of set F (2W0S chain A, 1P5E chain A, 4GQL) stopped during the fragment calculations without a result |
@@ -62,4 +62,4 @@ Every output in this folder was compared with its input: the Gaussian outputs by
 
 ## Checking the results with the web tool
 
-Every NBO value of sets A–J can be reproduced in BondX Studio without any other program: open **T3b NBO screen**, load the manifest (`inputs/manifests/<name>_manifest.json`), and drop the Gaussian output (`outputs/gaussian/<name>.log`). The ALMO-EDA terms follow on **T4 ALMO-EDA** by dropping `outputs/qchem_eda/<name>_eda.out` for the same model. The tutorial gives the steps in detail. The counterpoise energies are not read by the application; they are in the ORCA and Gaussian outputs.
+Every NBO value of the paper (sets A–D, F, G, J, K, and the 56 archived hIYD outputs) can be reproduced in BondX Studio without any other program: open **T3b NBO screen**, load the manifest (`inputs/manifests/<name>_manifest.json`), and drop the Gaussian output (`outputs/gaussian/<name>.log`). The ALMO-EDA terms follow on **T4 ALMO-EDA** by dropping `outputs/qchem_eda/<name>_eda.out` for the same model. The tutorial gives the steps in detail. The counterpoise energies are not read by the application. Gaussian prints them directly (`complexation energy = … kcal/mole (corrected)`); for ORCA, the interaction energy is E(AB) − E(A) − E(B) from the line `FINAL SINGLE POINT ENERGY` of the three outputs `_cp_AB`, `_cp_A`, and `_cp_B` (1 hartree = 627.5095 kcal/mol).

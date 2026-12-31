@@ -6,7 +6,7 @@ BondX Studio is a web application that screens geometric halogen contacts (C–X
 - **Offline use:** download `index.html` and open it in a web browser
 - **Archived release:** Zenodo, doi:[10.5281/zenodo.24853631](https://doi.org/10.5281/zenodo.24853631)
 - **License:** MIT (see `LICENSE`)
-- **Tutorial:** [`TUTORIAL.md`](TUTORIAL.md); the same tutorial opens with the **Tutorial** button inside the application
+- **Manual and case studies:** [`TUTORIAL.md`](TUTORIAL.md); a shorter form opens with the **Tutorial** button inside the application
 
 BondX Studio runs entirely in the browser. Structures, trajectories, and output files are read on the user's computer and are not uploaded. The application does not run quantum-chemical jobs; the user runs the input files it writes.
 
@@ -15,7 +15,7 @@ BondX Studio runs entirely in the browser. Structures, trajectories, and output 
 | Path | Content |
 |---|---|
 | `index.html` | The complete application (one file) |
-| `TUTORIAL.md` | Step-by-step tutorial, including how to check every calculation of the paper with the web tool |
+| `TUTORIAL.md` | Manual: step-by-step use of every page, and case studies that reproduce the calculations of the paper with the web tool (HAL59 benchmark, protein test set, protein QM models, force-field charges, and hIYD release trajectories) |
 | `calculations/` | Input and output files of all quantum-chemical calculations reported in the paper (job sets A–K) and the 56 archived hIYD QM outputs read in the case study; see [`calculations/README.md`](calculations/README.md) |
 | `structures/` | Structure and trajectory files analysed in the paper, ready to load into the web tool; see [`structures/README.md`](structures/README.md) |
 | `LICENSE`, `CITATION.cff`, `.zenodo.json` | License and citation metadata |

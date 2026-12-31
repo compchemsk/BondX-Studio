@@ -1,6 +1,6 @@
 # BondX Studio tutorial
 
-This tutorial explains how to use BondX Studio and how to check the calculations of the paper with the web tool. A shorter form opens with the **Tutorial** button in the top bar of the application.
+This tutorial is the manual of BondX Studio. It explains how to use the application and, as case studies, how to reproduce the calculations of the paper with the web tool. A shorter form opens with the **Tutorial** button in the top bar of the application.
 
 **Contents**
 
@@ -8,7 +8,7 @@ This tutorial explains how to use BondX Studio and how to check the calculations
 2. [The pages](#2-the-pages)
 3. [A first run with the demo complex](#3-a-first-run-with-the-demo-complex)
 4. [Your own structure, step by step](#4-your-own-structure-step-by-step)
-5. [Check the calculations of the paper](#5-check-the-calculations-of-the-paper)
+5. [Case studies: the calculations of the paper](#5-case-studies-the-calculations-of-the-paper)
 6. [What BondX Studio writes](#6-what-bondx-studio-writes)
 7. [What BondX Studio does not do](#7-what-bondx-studio-does-not-do)
 
@@ -107,7 +107,7 @@ Every page shows its assumptions and settings. A changed setting is marked and w
 
 ---
 
-## 5. Check the calculations of the paper
+## 5. Case studies: the calculations of the paper
 
 The folders `calculations/` and `structures/` hold everything needed. The numbers to compare with are in the tables of the Supporting Information of the paper.
 
@@ -136,11 +136,11 @@ Load a protein of set F (`1us0_idd594.pdb`, `2w0s.pdb`, `1p5e.pdb`, `4agl.pdb`, 
 
 ### 5.5 Force-field charges
 
-`structures/forcefield_reference/` holds four proteins (1AFS, 1AJJ, 1BX8, 1A1P) with the PDB2PQR reference files (AMBER, and CHARMM for three of them). Load the PDB file (force-field charges of BondX Studio) and the PQR file (charges read from the file) in turn, build the same QM/MM model from each, and compare the charges in the two manifests and MM charge files.
+`structures/forcefield_reference/` holds four proteins (1AFS, 1AJJ, 1BX8, 1A1P) with the PDB2PQR reference files (AMBER, and CHARMM for three of them). Load the PDB file and choose a force field on **T0 Load structure**, find a contact, and build a QM/MM model on **T3a** with the whole structure as embedding (**Embedding radius** 0, the default). The MM charge file of the job bundle then lists the force-field charge of every atom outside the QM region and the manifest those of the QM atoms; both can be compared atom by atom with the PDB2PQR file.
 
 ### 5.6 Geometry of the HAL59 dimers and the scans
 
-Open **Materials**, drop an XYZ file from `structures/HAL59/` or `structures/scans/`, and press **Find halogen bonds**. The table gives *d*, θ<sub>1</sub>, and *G* for atom acceptors. `HAL59/hal59.csv` and `scans/scans.csv` give the reference binding energies and the indices of the halogen, its carbon, and the acceptor in each file.
+Open **Materials**, drop an XYZ file from `structures/HAL59/` or `structures/scans/`, and press **Find halogen bonds**. The table gives *d*, θ<sub>1</sub>, and *G* for atom acceptors; ring acceptors are not listed on this page. For the two S-acceptor dimers 25_benBr-mSH and 26_benI-mSH, the page gives *G* = 0.657 and 0.743 (see the Supporting Information, HAL59 table). `HAL59/hal59.csv` and `scans/scans.csv` give the reference binding energies and the indices of the halogen, its carbon, and the acceptor in each file.
 
 ### 5.7 Persistence in the hIYD release windows
 
@@ -152,7 +152,15 @@ Folders C1, C2, and C3 are the release pathways A, B, and C. The EP site on the 
 
 ### 5.8 Set K and the published hIYD outputs
 
-Set K and `calculations/hIYD_published/` have no BondX manifest, because their inputs were not written by BondX Studio. Their second-order perturbation tables are in the Gaussian outputs (`.log`) and can be read directly.
+Their inputs were not written by BondX Studio, so each output has a *reading manifest* built from its own geometry (`calculations/K_hiyd_amide/inputs/manifests/` and `calculations/hIYD_published/manifests/`). Load the manifest on **T3b NBO screen** and drop the matching output, as in 5.1. The page lists every N, O, and S atom and ring of the partner fragment with *d*, θ<sub>1</sub>, and ΣE(2); the published acceptor of each pose is the candidate with the distance and angle given in the Supporting Information. For backbone-N acceptors, the decision of the paper comes from set K.
+
+`structures/hIYD/published_screen/` holds the geometric screen of the earlier study for comparison with T2. Its residue indices start at 0 (add 1), and its frame numbers count the full trajectories (20 ps apart); the files in `structures/hIYD/` keep every *n*-th frame, with *n* = (time between saved frames)/20 ps from `windows.csv`.
+
+### 5.9 What needs a calculator
+
+- **Counterpoise energies:** Gaussian prints the corrected complexation energy; for ORCA, subtract the fragment energies from the dimer energy (see `calculations/README.md`).
+- **Statistics:** Spearman coefficients, mean absolute errors, and bootstrap intervals are computed from the values the application shows or writes to its CSV files.
+- **Timings** depend on the computer.
 
 ---
 
